@@ -36,8 +36,14 @@ namespace AI.Modules.Base
 			
 			controller.EnableModules(false);
 			Score.UpdateScore(controller.score, false);
-			Score.UpdateCount();
+			Score.UpdateRemaining();
 			Destroy(gameObject);
+		}
+		
+		protected internal override void Upgrade(int times)
+		{
+			healthPoints += times;
+			points.text = healthPoints.ToString();
 		}
 	}
 }

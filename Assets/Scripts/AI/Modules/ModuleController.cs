@@ -9,5 +9,7 @@ namespace AI.Modules
 		protected EnemyController controller { get; private set; }
 
 		protected virtual void Awake() => controller = GetComponent<EnemyController>();
+
+		protected internal abstract void Upgrade(int times);
 	}
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Player
 {
-[RequireComponent(typeof(PrimaryAttackModule), typeof(HealthModule), typeof(SpecialAttackController))]
+[RequireComponent(typeof(PrimaryAttackModule), typeof(HealthModule), typeof(SkillController))]
 	public class PlayerController : MonoBehaviour
 	{
 		public static PlayerController Player { get; private set; }

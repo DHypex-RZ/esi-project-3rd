@@ -29,8 +29,25 @@ namespace Player.Modules
 			controller.animator.Play("Hurt");
 			_currentHealth -= damage;
 			Score.UpdateScore();
-			healthBar.fillAmount = live ? _currentHealth / health : 0;
+			UpdateHealthBar();
 			if (!live) Menu.RetryMenu();
 		}
+
+		
+
+		internal void ReceiveHeal(int  heal)
+		{
+			_currentHealth = Mathf.Clamp(_currentHealth + heal, 0, health);
+			UpdateHealthBar();
+		}
+
+		internal void UpgradeHealth()
+		{
+			health += 50;
+			ReceiveHeal(50);
+			UpdateHealthBar();
+		}
+		
+		void UpdateHealthBar() => healthBar.fillAmount = live ? _currentHealth / health : 0;
 	}
 }

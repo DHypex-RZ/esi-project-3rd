@@ -21,10 +21,15 @@ namespace Gameplay
 
 		void Start()
 		{
+			UpdateCount();
+		}
+
+		public void UpdateCount()
+		{
 			_remaining = Generator.remaining + 1;
 			count.text = _remaining.ToString();
 		}
-		
+
 		internal void UpdateScore(int score = 0, bool reset = true)
 		{
 			if (reset) _bonus = 0; 
@@ -36,7 +41,7 @@ namespace Gameplay
 			this.score.text = _score.ToString();
 		}
 
-		internal void UpdateCount()
+		internal void UpdateRemaining()
 		{
 			_remaining--;
 			count.text = _remaining.ToString();

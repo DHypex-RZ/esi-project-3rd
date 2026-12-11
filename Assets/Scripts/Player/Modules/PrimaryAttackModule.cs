@@ -5,6 +5,7 @@ using Enemy = AI.Modules.Base;
 
 namespace Player.Modules
 {
+	[RequireComponent(typeof(SpecialAttackController))]
 	public class PrimaryAttackModule: ModuleController
 	{
 		[SerializeField, Min(0)] internal float rayLenght;

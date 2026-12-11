@@ -44,5 +44,7 @@ namespace AI.Modules.Base
 			controller.sprite.flipX = !controller.sprite.flipX;
 			stop = -stop;
 		}
+
+		protected internal override void Upgrade(int times) => speed += times;
 	}
 }

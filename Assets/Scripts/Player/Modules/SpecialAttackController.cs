@@ -7,7 +7,7 @@ namespace Player.Modules
 {
 	public class SpecialAttackController: ModuleController
 	{
-		[SerializeField] int count;
+		[SerializeField] internal int count;
 		[SerializeField] Button leftButton;
 		[SerializeField] Button rightButton;
 		[SerializeField] Image indicator; 
@@ -19,6 +19,7 @@ namespace Player.Modules
 		
 		public void AttackOnLeft() => Attack(Vector2.left, leftButton, _leftTrigger);
 		public void AttackOnRight() => Attack(Vector2.right, rightButton, _rightTrigger);
+		internal void Upgrade() => --count;
 		
 		protected override void Awake()
 		{

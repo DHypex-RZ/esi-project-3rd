@@ -30,6 +30,13 @@ namespace AI
 		internal void EnableModules(bool enable = true) => movement.enabled = attack.enabled = health.enabled = enable;
 		void AttackPlayer() => Game.Player.health.ReceiveDamage(attack.damage);
 
+		public void Upgrade(int times)
+		{
+			movement.Upgrade(times);
+			attack.Upgrade(times);
+			health.Upgrade(times);
+		}
+
 		[Serializable] public class Group
 		{
 			[SerializeField] public GameObject enemy;
